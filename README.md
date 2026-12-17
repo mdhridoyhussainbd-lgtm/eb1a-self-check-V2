@@ -19,10 +19,10 @@ Then the **report**:
 
 ## Two versions
 
-- **Version 1: Report** (default): the full report, with a simple form and a booking button at the end.
-- **Version 2: Lead capture**: the same report, plus an offer banner at the top and a last section built to collect leads: why to contact an attorney, what the visitor gets free, a short form and a clear booking button.
+- **Version 1: Report**: the full report, with a simple form and a booking button at the end.
+- **Version 2: Lead capture** (default): the same report, plus an offer banner at the top and a last section built to collect leads: why to contact an attorney, what the visitor gets free, a short form and a clear booking button.
 
-Switch in the footer, or open `index.html?version=lead`. Change the default with `defaultVersion` in `data.js`. The offers in `leadPage` are examples: each firm chooses its own.
+Switch in the footer, or open `index.html?version=report` for Version 1. Change the default with `defaultVersion` in `data.js`. The offers in `leadPage` are examples: each firm chooses its own.
 
 ## Report gate (Version 2)
 

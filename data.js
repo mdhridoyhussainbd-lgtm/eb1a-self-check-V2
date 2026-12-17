@@ -25,7 +25,7 @@ window.SELF_CHECK = {
   // Two versions of the same app. Pick one in the footer or with ?version=lead in the URL.
   //   report: version 1, the full report with a simple form at the end.
   //   lead:   version 2, the last page is built to collect leads.
-  defaultVersion: "report",
+  defaultVersion: "lead",
   versions: {
     report: "Version 1: Report",
     lead: "Version 2: Lead capture"
