@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EB-1A Self-Check (Demo)</title>
+  <meta name="description" content="A free, private EB-1A self-check: see which of the 10 criteria your profile may cover. Educational demo, not legal advice.">
+  <meta name="theme-color" content="#173B77">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EB-1A Self-Check (Demo)">
+  <meta property="og:description" content="Rate the 10 USCIS criteria and get a clear report of your strong areas and what to gather next. About 2 minutes.">
+  <meta property="og:url" content="https://mdhridoyhussainbd-lgtm.github.io/eb1a-self-check/">
+  <meta property="og:image" content="https://mdhridoyhussainbd-lgtm.github.io/eb1a-self-check/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EB-1A self-check: which criteria might your profile meet?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <span class="brand" id="firmName">Demo Immigration Law</span>
+      <span class="demo-tag">Demo</span>
+    </div>
+  </header>
+
+  <main class="wrap" id="app" aria-live="polite">
+    <noscript><p class="card">This self-check needs JavaScript to run.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="footer-note" id="footerDisclaimer"></p>
+      <label class="theme-pick">
+        <span>Version</span>
+        <select id="versionSelect" aria-label="App version"></select>
+      </label>
+      <label class="theme-pick">
+        <span>Theme</span>
+        <select id="themeSelect" aria-label="Color theme"></select>
+      </label>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
