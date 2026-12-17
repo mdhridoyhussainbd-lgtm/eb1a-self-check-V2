@@ -590,6 +590,20 @@ button.dot-btn:focus-visible { outline: 3px solid var(--accent); outline-offset:
 .lead2-cta .btn { padding: 16px 26px; font-size: 1.05rem; }
 .lead2-cta .btn svg:last-child { transition: transform 0.25s var(--ease); }
 .lead2-cta .btn:hover svg:last-child { transform: translateX(4px); }
+
+/* Version 2: free checklist card beside the pitch (no-form layout) */
+.lead2.no-form.has-checklist .lead2-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); max-width: none; align-items: center; }
+.checklist-card { text-align: center; }
+.checklist-card .free-badge { margin-bottom: 14px; }
+.cl-doc { position: relative; width: 74px; height: 92px; margin: 4px auto 16px; border-radius: 10px; background: var(--bg); border: 1.5px solid var(--line); display: grid; place-items: center; color: var(--primary); box-shadow: 0 10px 24px rgba(15, 42, 87, 0.12); animation: clFloat 4s ease-in-out infinite; }
+.cl-doc svg { width: 34px; height: 34px; }
+.cl-doc span { position: absolute; bottom: -9px; right: -12px; background: var(--accent); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 6px; }
+.checklist-card .small-text { margin: 0 0 18px; }
+.checklist-card .btn-block { justify-content: center; }
+.cl-note { margin-top: 12px !important; }
+@keyframes clFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .cl-doc { animation: none; transform: rotate(-3deg); } }
+@media (max-width: 900px) { .lead2.no-form.has-checklist .lead2-grid { grid-template-columns: 1fr; } .checklist-card { max-width: 520px; width: 100%; margin: 0 auto; } }
 .end-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 4px 0 8px; }
 
 /* ---------- Report gate (plan B) ---------- */

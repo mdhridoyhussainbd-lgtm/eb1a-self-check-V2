@@ -7,7 +7,7 @@ window.SELF_CHECK = {
   firm: {
     name: "Demo Immigration Law",
     bookingUrl: "#book-demo",
-    bookingLabel: "Book a consultation",
+    bookingLabel: "Schedule a Consultation",
     // Where the lead form posts (JSON). null = demo mode: nothing is sent.
     // Example for a live site: "https://formspree.io/f/xxxxxxx"
     leadEndpoint: null,
@@ -43,7 +43,8 @@ window.SELF_CHECK = {
     inside: [
       "Your score across the 10 USCIS criteria",
       "Your strong areas, and the ones that need more proof",
-      "What to gather next, with examples for your field"
+      "What to gather next, with examples for your field",
+      "Plus a free EB-1A evidence checklist (PDF)"
     ],
     newsletter: "Send me EB-1A tips and updates by email (newsletter). I can unsubscribe at any time.",
     button: "See my report",
@@ -52,14 +53,29 @@ window.SELF_CHECK = {
     thanks: "Thanks, {name}. Here is your report."
   },
 
-  // Version 2 only. Every offer below is an EXAMPLE: the firm decides what it really offers.
+  // Free checklist (DEMO DRAFT): the PDF visitors can download in Version 2.
+  // In a live version the firm would also email it (for example from its CRM or newsletter tool).
+  checklist: {
+    file: "eb1a-evidence-checklist.pdf",
+    fileName: "EB-1A-Evidence-Checklist.pdf",
+    title: "Free EB-1A evidence checklist (PDF)",
+    text: "What people often gather for each of the 10 criteria, with a box to tick for every item.",
+    button: "Download the checklist",
+    emailNote: "Demo: in a live version, a copy is also emailed to you."
+  },
+
+  // Version 2 last page. No free review or free call is promised: only the checklist,
+  // plus a consultation button (the firm decides if consultations are free or paid).
   leadPage: {
     banner: {
-      title: "Free attorney review of this report",
-      text: "Send your results and get a free checklist plus a short review call.",
-      button: "Claim my free review"
+      title: "Your free EB-1A evidence checklist",
+      text: "See what to gather for each criterion. Tick what you have and note what is missing.",
+      button: "Download the checklist",
+      action: "download"
     },
-    eyebrow: "Your free next step",
+    form: false,
+    showChecklist: true,
+    eyebrow: "Your next step",
     headlines: {
       strong: "You may be ready. Let's confirm it.",
       good: "Strong areas. Let's check the reach of your acclaim.",
@@ -67,31 +83,14 @@ window.SELF_CHECK = {
       low: "Build your plan, or find a better-fit visa."
     },
     intro: "A score is a starting point. An attorney looks at the quality of your evidence, not just the count.",
-    whyTitle: "Why talk to an attorney now",
+    whyTitle: "Why talk to an attorney",
     why: [
       { icon: "target", title: "Know where you really stand", text: "Learn which of your areas USCIS is likely to see as strong, and which need more proof." },
       { icon: "shield", title: "Find gaps early", text: "Spot weak or missing evidence before you file, while there is still time to build it." },
       { icon: "path", title: "Compare your options", text: "See whether EB-1A, EB-2 NIW or another path fits your profile best." }
     ],
-    freeTitle: "What you get, free",
-    free: [
-      { title: "Attorney review of your report", text: "An attorney reads your answers before you talk." },
-      { title: "EB-1A evidence checklist (PDF)", text: "What to gather for each criterion, for your field." },
-      { title: "15-minute call", text: "Ask your questions and hear your next steps." }
-    ],
-    formTitle: "Get my free review",
-    goalLabel: "What are you most interested in?",
-    goals: ["EB-1A", "EB-2 NIW", "Not sure yet"],
-    button: "Get my free review",
-    secondary: "Or book a consultation now",
-    trust: ["No cost and no obligation", "We reply within 1 business day", "Your answers stay private"],
-    successTitle: "You're all set",
-    successSteps: [
-      "Check your email for the evidence checklist.",
-      "An attorney reviews your report.",
-      "We contact you to schedule your free call."
-    ],
-    demoNote: "Demo: the offers on this page are examples. Each firm chooses its own."
+    button: "Schedule a Consultation",
+    note: "This self-check is for general education only and is not legal advice."
   },
 
   disclaimer:

@@ -76,7 +76,9 @@
     target: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'),
     shield: svg('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
     gift: svg('<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8v13M12 8S10.5 3 7.8 3.6C5.5 4.1 6.6 8 12 8zM12 8s1.5-5 4.2-4.4C18.5 4.1 17.4 8 12 8z"/>'),
-    send: svg('<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>', 18)
+    send: svg('<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>', 18),
+    download: svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>', 18),
+    file: svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13l2 2 4-4M9 18h6"/>')
   };
   const STATUS_ICON = { strong: ICON.check, partial: ICON.half, none: ICON.dash };
 
@@ -622,11 +624,16 @@
 
     // Version 2: lead-capture page. Parts left out of data.js are simply not shown.
     const hasForm = L.form !== false;
+    const CL = D.checklist;
+    const dlAttrs = CL ? `href="${esc(CL.file)}" download="${esc(CL.fileName || CL.file)}"` : "";
+    const bannerBtn = L.banner && L.banner.action === "download" && CL
+      ? `<a class="btn btn-primary btn-sm" ${dlAttrs} id="dlBanner">${ICON.download}<span>${esc(L.banner.button)}</span></a>`
+      : `<a class="btn btn-primary btn-sm" href="#lead" id="toLead"><span>${esc(L.banner && L.banner.button)}</span>${ICON.arrow}</a>`;
     const banner = isLead && L.banner ? `
       <section class="card offer-banner reveal">
-        <span class="offer-icon">${ICON.gift}</span>
+        <span class="offer-icon">${L.banner && L.banner.action === "download" ? ICON.file : ICON.gift}</span>
         <div class="offer-text"><strong>${esc(L.banner.title)}</strong><span>${esc(L.banner.text)}</span></div>
-        <a class="btn btn-primary btn-sm" href="#lead" id="toLead"><span>${esc(L.banner.button)}</span>${ICON.arrow}</a>
+        ${bannerBtn}
       </section>` : "";
 
     const whyItems = (L.why || []).map((w, i) => typeof w === "string"
@@ -651,6 +658,18 @@
             </div>
             ${L.note ? `<p class="fine lead2-note">${esc(L.note)}</p>` : ""}`}
           </div>`;
+
+    // Free checklist card (no-form layout): sits beside the pitch like the form card does.
+    const showCL = !hasForm && L.showChecklist && CL;
+    const checklistCard = showCL ? `
+          <div class="lead2-form checklist-card">
+            <span class="free-badge">${ICON.gift}<span>Free</span></span>
+            <div class="cl-doc" aria-hidden="true">${ICON.file}<span>PDF</span></div>
+            <h3 class="form-title">${esc(CL.title)}</h3>
+            <p class="muted small-text">${esc(CL.text)}</p>
+            <a class="btn btn-primary btn-block" ${dlAttrs} id="dlChecklist">${ICON.download}<span>${esc(CL.button)}</span></a>
+            ${CL.emailNote ? `<p class="fine cl-note">${esc(CL.emailNote)}</p>` : ""}
+          </div>` : "";
 
     const formCard = hasForm ? `
           <div class="lead2-form">
@@ -683,9 +702,9 @@
           </div>` : "";
 
     const leadV2 = isLead ? `
-      <section class="card lead2${hasForm ? "" : " no-form"} reveal" id="lead">
+      <section class="card lead2${hasForm ? "" : " no-form"}${showCL ? " has-checklist" : ""} reveal" id="lead">
         <div class="glow" aria-hidden="true"><i></i><i></i></div>
-        <div class="lead2-grid">${pitch}${formCard}
+        <div class="lead2-grid">${pitch}${formCard}${checklistCard}
         </div>
         ${hasForm && L.demoNote ? `<p class="fine lead2-note">${esc(L.demoNote)}</p>` : ""}
       </section>

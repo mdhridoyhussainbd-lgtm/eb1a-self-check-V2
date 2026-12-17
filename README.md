@@ -28,6 +28,10 @@ Switch in the footer, or open `index.html?version=report` for Version 1. Change 
 
 In Version 2 the 4 steps are free. Before the report opens, the visitor enters name and email. A separate newsletter box is never pre-ticked, so only people who tick it join the newsletter, and contact consent is required. Turn the gate on or off per version with `gate.versions` in `data.js`, and set the firm privacy page in `firm.privacyUrl`.
 
+## Free checklist (Version 2)
+
+The report offers a free PDF, `eb1a-evidence-checklist.pdf` (a DEMO DRAFT: the firm must review the wording). Visitors download it from the banner at the top of the report or from the card on the last page. Its text lives in `checklist-source.html`; print that page to PDF to rebuild it. No free review or free call is promised: the last page has only the checklist and a "Schedule a Consultation" button.
+
 ## Privacy
 
 Answers stay in the browser tab (sessionStorage) and are cleared on "Start over". Nothing is sent unless the visitor submits the lead form **and** `firm.leadEndpoint` is set. In demo mode (`leadEndpoint: null`) nothing ever leaves the browser.
